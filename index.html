@@ -54,3 +54,716 @@ Name
  Send via WhatsApp
   
 © 2026 TiTFET Pivot & Internal Doors
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="TiTFET Pivot & Internal Doors offers premium pivot and internal doors for Nigerian homes and diaspora projects.">
+
+  <title>TiTFET | Premium Pivot & Internal Doors</title>
+
+  <style>
+
+    :root {
+
+      --black: #0d0d0d;
+
+      --gold: #d4af37;
+
+      --white: #ffffff;
+
+      --cream: #f7f5ef;
+
+      --grey: #777777;
+
+    }
+
+    * {
+
+      box-sizing: border-box;
+
+      margin: 0;
+
+      padding: 0;
+
+    }
+
+    html {
+
+      scroll-behavior: smooth;
+
+    }
+
+    body {
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      color: var(--black);
+
+      line-height: 1.7;
+
+      background: var(--white);
+
+    }
+
+    a {
+
+      text-decoration: none;
+
+    }
+
+    header {
+
+      background: var(--black);
+
+      color: var(--white);
+
+      padding: 18px 6%;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      flex-wrap: wrap;
+
+      gap: 15px;
+
+    }
+
+    .logo {
+
+      color: var(--gold);
+
+      font-size: 25px;
+
+      font-weight: bold;
+
+      letter-spacing: 3px;
+
+    }
+
+    .logo span {
+
+      display: block;
+
+      color: var(--white);
+
+      font-size: 10px;
+
+      letter-spacing: 2px;
+
+      font-weight: normal;
+
+    }
+
+    nav {
+
+      display: flex;
+
+      gap: 22px;
+
+      flex-wrap: wrap;
+
+    }
+
+    nav a {
+
+      color: var(--white);
+
+      font-size: 14px;
+
+    }
+
+    nav a:hover {
+
+      color: var(--gold);
+
+    }
+
+    .hero {
+
+      min-height: 540px;
+
+      background: linear-gradient(120deg, #080808, #292318, #080808);
+
+      color: var(--white);
+
+      display: flex;
+
+      align-items: center;
+
+      padding: 80px 8%;
+
+    }
+
+    .hero-content {
+
+      max-width: 750px;
+
+    }
+
+    .eyebrow {
+
+      color: var(--gold);
+
+      letter-spacing: 4px;
+
+      font-size: 13px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 18px;
+
+    }
+
+    h1 {
+
+      font-size: clamp(38px, 7vw, 68px);
+
+      line-height: 1.15;
+
+      margin-bottom: 22px;
+
+    }
+
+    h1 span {
+
+      color: var(--gold);
+
+    }
+
+    .hero p {
+
+      color: #dddddd;
+
+      max-width: 580px;
+
+      margin-bottom: 30px;
+
+    }
+
+    .button {
+
+      display: inline-block;
+
+      background: var(--gold);
+
+      color: var(--black);
+
+      padding: 13px 27px;
+
+      font-weight: bold;
+
+      border-radius: 3px;
+
+      margin: 5px 8px 5px 0;
+
+    }
+
+    .button:hover {
+
+      background: var(--white);
+
+    }
+
+    .button-outline {
+
+      background: transparent;
+
+      color: var(--gold);
+
+      border: 1px solid var(--gold);
+
+    }
+
+    section {
+
+      padding: 75px 8%;
+
+    }
+
+    .section-heading {
+
+      text-align: center;
+
+      max-width: 700px;
+
+      margin: 0 auto 40px;
+
+    }
+
+    .section-heading h2 {
+
+      font-size: 34px;
+
+      margin-bottom: 12px;
+
+    }
+
+    .section-heading p {
+
+      color: var(--grey);
+
+    }
+
+    .gold-line {
+
+      width: 65px;
+
+      height: 3px;
+
+      background: var(--gold);
+
+      margin: 15px auto;
+
+    }
+
+    .about {
+
+      background: var(--cream);
+
+      text-align: center;
+
+    }
+
+    .about-content {
+
+      max-width: 850px;
+
+      margin: auto;
+
+    }
+
+    .about-content p {
+
+      margin-bottom: 15px;
+
+      color: #555555;
+
+    }
+
+    .products {
+
+      background: var(--white);
+
+    }
+
+    .product-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+      gap: 25px;
+
+    }
+
+    .product-card {
+
+      border: 1px solid #e8e3d6;
+
+      background: var(--white);
+
+      padding: 30px 25px;
+
+      text-align: center;
+
+      border-bottom: 4px solid var(--gold);
+
+    }
+
+    .product-symbol {
+
+      font-size: 42px;
+
+      color: var(--gold);
+
+      margin-bottom: 15px;
+
+    }
+
+    .product-card h3 {
+
+      font-size: 22px;
+
+      margin-bottom: 12px;
+
+    }
+
+    .product-card p {
+
+      color: var(--grey);
+
+      font-size: 15px;
+
+    }
+
+    .why {
+
+      background: var(--black);
+
+      color: var(--white);
+
+      text-align: center;
+
+    }
+
+    .why h2 {
+
+      font-size: 32px;
+
+      margin-bottom: 15px;
+
+    }
+
+    .why p {
+
+      max-width: 750px;
+
+      margin: auto;
+
+      color: #dddddd;
+
+    }
+
+    .contact {
+
+      background: var(--cream);
+
+      text-align: center;
+
+    }
+
+    .contact p {
+
+      color: #555555;
+
+      margin-bottom: 12px;
+
+    }
+
+    .contact .button {
+
+      margin-top: 15px;
+
+    }
+
+    footer {
+
+      background: var(--black);
+
+      color: #cccccc;
+
+      text-align: center;
+
+      padding: 28px 15px;
+
+      font-size: 13px;
+
+    }
+
+    footer strong {
+
+      color: var(--gold);
+
+    }
+
+    @media (max-width: 650px) {
+
+      header {
+
+        justify-content: center;
+
+        text-align: center;
+
+      }
+
+      nav {
+
+        justify-content: center;
+
+        gap: 13px;
+
+      }
+
+      .hero {
+
+        min-height: 480px;
+
+        padding: 65px 7%;
+
+        text-align: center;
+
+      }
+
+      section {
+
+        padding: 55px 7%;
+
+      }
+
+      .section-heading h2 {
+
+        font-size: 28px;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <a class="logo" href="#home">
+
+      TiTFET
+
+      <span>PIVOT & INTERNAL DOORS</span>
+
+    </a>
+
+    <nav>
+
+      <a href="#home">Home</a>
+
+      <a href="#about">About</a>
+
+      <a href="#pivot">Pivot Doors</a>
+
+      <a href="#internal">Internal Doors</a>
+
+      <a href="#contact">Contact</a>
+
+    </nav>
+
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">TiTFET Pivot & Internal Doors</div>
+
+        <h1>Make Every Entrance <span>Exceptional.</span></h1>
+
+        <p>
+
+          Premium pivot and internal doors for Nigerian homes
+
+          and Nigerians living abroad building in Nigeria.
+
+          Discover elegance, style and quality craftsmanship
+
+          with TiTFET.
+
+        </p>
+
+        <a class="button" href="#contact">Get a Quote</a>
+
+        <a class="button button-outline" href="#products">Explore Our Doors</a>
+
+      </div>
+
+    </section>
+
+    <section class="about" id="about">
+
+      <div class="about-content">
+
+        <div class="eyebrow">Who We Are</div>
+
+        <h2>About TiTFET</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+
+          TiTFET Pivot & Internal Doors is dedicated to providing
+
+          premium door solutions for modern homes and building projects.
+
+        </p>
+
+        <p>
+
+          We focus on elegant designs, quality materials and professional
+
+          customer service, helping clients create beautiful and welcoming
+
+          spaces.
+
+        </p>
+
+        <p>
+
+          Whether you are building in Nigeria or managing your project
+
+          from abroad, we welcome your enquiries.
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <section class="products" id="products">
+
+      <div class="section-heading">
+
+        <div class="eyebrow">Our Products</div>
+
+        <h2>Discover Our Doors</h2>
+
+        <div class="gold-line"></div>
+
+        <p>Explore our door categories and contact us to discuss your project.</p>
+
+      </div>
+
+      <div class="product-grid">
+
+        <article class="product-card" id="pivot">
+
+          <div class="product-symbol">✧</div>
+
+          <h3>Pivot Doors</h3>
+
+          <p>
+
+            Elegant pivot door solutions designed to create a striking
+
+            entrance and complement modern architectural spaces.
+
+          </p>
+
+        </article>
+
+        <article class="product-card" id="internal">
+
+          <div class="product-symbol">◇</div>
+
+          <h3>Internal Doors</h3>
+
+          <p>
+
+            Stylish internal door options for bedrooms, living spaces
+
+            and other areas of your home.
+
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <section class="why">
+
+      <div class="eyebrow">The TiTFET Experience</div>
+
+      <h2>Designed to Make an Impression</h2>
+
+      <div class="gold-line"></div>
+
+      <p>
+
+        Your doors are an important part of your building's identity.
+
+        Let TiTFET help you explore designs that reflect your taste
+
+        and complement your space.
+
+      </p>
+
+    </section>
+
+    <section class="contact" id="contact">
+
+      <div class="section-heading">
+
+        <div class="eyebrow">Let's Talk About Your Project</div>
+
+        <h2>Contact TiTFET</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+
+          Ready to enquire about pivot doors or internal doors?
+
+          Contact us today.
+
+        </p>
+
+      </div>
+
+      <a class="button"
+
+         href="https://wa.me/2347061494378"
+
+         target="_blank"
+
+         rel="noopener">
+
+        Chat With Us on WhatsApp
+
+      </a>
+
+      <p>Phone: +234 706 149 4378</p>
+
+      <p>
+
+        <a href="https://www.instagram.com/titfet_doors/"
+
+           target="_blank" rel="noopener">
+
+          Instagram: @titfet_doors
+
+        </a>
+
+      </p>
+
+      <p>
+
+        <a href="https://www.facebook.com/share/1GF2e3niPn/?mibextid=wwXIfr"
+
+           target="_blank" rel="noopener">
+
+          Visit us on Facebook
+
+        </a>
+
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <p><strong>TiTFET PIVOT & INTERNAL DOORS</strong></p>
+
+    <p>There’s time for everything.</p>
+
+    <p>© 2026 TiTFET. All rights reserved.</p>
+
+  </footer>
+
+</body>
+
+</html>
