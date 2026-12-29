@@ -709,6 +709,144 @@
 
   </footer>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+.live-product-gallery {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+  gap: 18px;
+
+  margin-top: 25px;
+
+}
+
+.live-product-card {
+
+  border: 1px solid #e8e3d6;
+
+  border-bottom: 4px solid #d4af37;
+
+  padding: 15px;
+
+  background: #fff;
+
+  text-align: center;
+
+}
+
+.live-product-card img {
+
+  width: 100%;
+
+  height: 210px;
+
+  object-fit: cover;
+
+}
+
+.live-product-card h4 {
+
+  margin: 12px 0 5px;
+
+}
+
+.live-product-card p {
+
+  color: #777;
+
+  font-size: 14px;
+
+}
+
+</style>
+
+<script>
+
+const TITFET_URL = "https://fpgyndsrkwgbavfuyzxg.supabase.co";
+
+const TITFET_KEY = "sb_publishable_wXK71SMN0wO1TZE0qgVKfQ_PvnTan9Y";
+
+const titfetDB = supabase.createClient(TITFET_URL, TITFET_KEY);
+
+async function displayTiTFETProducts() {
+
+  const { data, error } = await titfetDB
+
+    .from("products")
+
+    .select("name, category, description, image_url")
+
+    .eq("is_published", true)
+
+    .order("created_at", { ascending: false });
+
+  if (error) {
+
+    console.error("TiTFET products:", error.message);
+
+    return;
+
+  }
+
+  const groups = {
+
+    "Pivot Door": document.getElementById("pivot"),
+
+    "Internal Door": document.getElementById("internal")
+
+  };
+
+  Object.entries(groups).forEach(([category, section]) => {
+
+    if (!section) return;
+
+    const gallery = document.createElement("div");
+
+    gallery.className = "live-product-gallery";
+
+    data.filter(product => product.category === category)
+
+      .forEach(product => {
+
+        const card = document.createElement("article");
+
+        card.className = "live-product-card";
+
+        const img = document.createElement("img");
+
+        img.src = product.image_url;
+
+        img.alt = product.name;
+
+        const title = document.createElement("h4");
+
+        title.textContent = product.name;
+
+        const description = document.createElement("p");
+
+        description.textContent = product.description || "";
+
+        card.append(img, title, description);
+
+        gallery.appendChild(card);
+
+      });
+
+    section.appendChild(gallery);
+
+  });
+
+}
+
+displayTiTFETProducts();
+
+</script>
 </body>
 
 </html>
