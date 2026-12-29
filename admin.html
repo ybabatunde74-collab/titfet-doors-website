@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TiTFET Admin Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif;padding:20px}
+
+.container{max-width:650px;margin:35px auto}
+
+h1{color:#d4af37;text-align:center}
+
+h2{color:#d4af37}
+
+.card{background:#1c1c1c;padding:22px;border:1px solid #66551d;border-radius:12px;margin:20px 0}
+
+input,select,textarea{width:100%;padding:13px;margin:9px 0 16px;background:#292929;color:white;border:1px solid #777;border-radius:6px}
+
+button{background:#d4af37;color:#111;border:0;padding:14px 20px;border-radius:6px;font-weight:bold;cursor:pointer;width:100%;margin-top:8px}
+
+button.secondary{background:#444;color:white}
+
+label{color:#ddd}
+
+#dashboard{display:none}
+
+#message{padding:12px;color:#e5c65b;white-space:pre-wrap}
+
+.product{border-top:1px solid #555;padding:14px 0}
+
+.product img{width:100%;max-height:220px;object-fit:contain;background:#292929}
+
+small{color:#bbb}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>TiTFET</h1>
+
+<p style="text-align:center;color:#d4af37">PIVOT & INTERNAL DOORS — ADMIN</p>
+
+<div class="card" id="login">
+
+<h2>Admin Login</h2>
+
+<label>Email address</label>
+
+<input type="email" id="email" placeholder="Your admin email">
+
+<label>Password</label>
+
+<input type="password" id="password" placeholder="Your admin password">
+
+<button onclick="login()">Log In</button>
+
+</div>
+
+<div id="dashboard">
+
+<div class="card">
+
+<h2>Add New Product</h2>
+
+<label>Product name</label>
+
+<input id="name" placeholder="Example: Luxury Pivot Door">
+
+<label>Category</label>
+
+<select id="category">
+
+<option value="Pivot Door">Pivot Door</option>
+
+<option value="Internal Door">Internal Door</option>
+
+</select>
+
+<label>Product description</label>
+
+<textarea id="description" rows="4" placeholder="Describe this door..."></textarea>
+
+<label>Choose product image</label>
+
+<input type="file" id="image" accept="image/jpeg,image/png,image/webp">
+
+<label>
+
+<input type="checkbox" id="published" checked style="width:auto">
+
+Publish this product on the website
+
+</label>
+
+<button onclick="addProduct()">Upload and Save Product</button>
+
+</div>
+
+<div class="card">
+
+<h2>Your Products</h2>
+
+<div id="products">Loading products...</div>
+
+<button class="secondary" onclick="logout()">Log Out</button>
+
+</div>
+
+</div>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+const SUPABASE_URL = "https://fpgyndsrkwgbavfuyzxg.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_wXK71SMN0wO1TZE0qgVKfQ_PvnTan9Y";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const BUCKET = "titfet-doors-images";
+
+function message(text){
+
+ document.getElementById("message").textContent = text;
+
+}
+
+async function login(){
+
+ const email = document.getElementById("email").value.trim();
+
+ const password = document.getElementById("password").value;
+
+ message("Signing in...");
+
+ const {error} = await db.auth.signInWithPassword({email,password});
+
+ if(error){message("Login error: " + error.message);return;}
+
+ showDashboard();
+
+}
+
+async function showDashboard(){
+
+ document.getElementById("login").style.display="none";
+
+ document.getElementById("dashboard").style.display="block";
+
+ message("Welcome to your TiTFET dashboard.");
+
+ loadProducts();
+
+}
+
+async function logout(){
+
+ await db.auth.signOut();
+
+ document.getElementById("dashboard").style.display="none";
+
+ document.getElementById("login").style.display="block";
+
+ message("You have logged out.");
+
+}
+
+async function addProduct(){
+
+ const name = document.getElementById("name").value.trim();
+
+ const category = document.getElementById("category").value;
+
+ const description = document.getElementById("description").value.trim();
+
+ const file = document.getElementById("image").files[0];
+
+ const is_published = document.getElementById("published").checked;
+
+ if(!name || !file){
+
+   message("Please enter a product name and choose an image.");
+
+   return;
+
+ }
+
+ if(file.size > 15 * 1024 * 1024){
+
+   message("Image is too large. Maximum size is 15 MB.");
+
+   return;
+
+ }
+
+ message("Uploading your image...");
+
+ const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+
+ const filePath = Date.now() + "-" + safeName;
+
+ const {error: uploadError} = await db.storage
+
+   .from(BUCKET)
+
+   .upload(filePath,file,{upsert:false});
+
+ if(uploadError){
+
+   message("Image upload failed: " + uploadError.message);
+
+   return;
+
+ }
+
+ const {data:urlData} = db.storage.from(BUCKET).getPublicUrl(filePath);
+
+ message("Saving product details...");
+
+ const {error: productError} = await db.from("products").insert([{
+
+   name,
+
+   category,
+
+   description,
+
+   image_url:urlData.publicUrl,
+
+   is_published
+
+ }]);
+
+ if(productError){
+
+   message("Product save failed: " + productError.message +
+
+   "\nThe image uploaded, but its product details did not save.");
+
+   return;
+
+ }
+
+ document.getElementById("name").value="";
+
+ document.getElementById("description").value="";
+
+ document.getElementById("image").value="";
+
+ document.getElementById("published").checked=true;
+
+ message("Success! Your product has been saved.");
+
+ loadProducts();
+
+}
+
+async function loadProducts(){
+
+ const area = document.getElementById("products");
+
+ const {data,error} = await db.from("products")
+
+   .select("id,name,category,image_url,is_published")
+
+   .order("created_at",{ascending:false});
+
+ if(error){
+
+   area.textContent="Could not load products: " + error.message;
+
+   return;
+
+ }
+
+ if(!data || data.length===0){
+
+   area.textContent="No products uploaded yet.";
+
+   return;
+
+ }
+
+ area.innerHTML="";
+
+ data.forEach(item=>{
+
+   const div=document.createElement("div");
+
+   div.className="product";
+
+   const img=document.createElement("img");
+
+   img.src=item.image_url;
+
+   img.alt=item.name;
+
+   const title=document.createElement("h3");
+
+   title.textContent=item.name;
+
+   const info=document.createElement("small");
+
+   info.textContent=item.category + " | " + (item.is_published ? "Published":"Unpublished");
+
+   div.append(img,title,info);
+
+   area.appendChild(div);
+
+ });
+
+}
+
+db.auth.getSession().then(({data})=>{
+
+ if(data.session) showDashboard();
+
+});
+
+</script>
+
+</body>
+
+</html>
