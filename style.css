@@ -61,8 +61,9 @@ nav .nav a:hover { color: var(--gold); }
 
 /* Hero */
 .hero {
-  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-                url('https://placehold.co/1920x1080/000000/d4af37?text=Hero+Background') no-repeat center/cover;
+ background:
+  linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+  url('https://images.freeaiimages.org/2025/08/21/16253216-7f6b-4c62-8771-552e3f82c1e6.png') center center / 100% 100% no-repeat;
   height: 100vh;
   display: flex;
   align-items: center;
