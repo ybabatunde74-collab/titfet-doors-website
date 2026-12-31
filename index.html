@@ -123,9 +123,7 @@
     nav {
 
       display: flex;
-
       gap: 22px;
-
       flex-wrap: wrap;
 
     }
@@ -200,28 +198,23 @@
     }
 
     .button {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--black);
+  padding: 13px 27px;
+  font-weight: bold;
+  border-radius: 5px;
+  margin: 5px 8px 5px 0;
+  transition: all 0.3s ease;
+  border: 1px solid var(--gold);
+}
 
-      display: inline-block;
-
-      background: var(--gold);
-
-      color: var(--black);
-
-      padding: 13px 27px;
-
-      font-weight: bold;
-
-      border-radius: 3px;
-
-      margin: 5px 8px 5px 0;
-
-    }
-
-    .button:hover {
-
-      background: var(--white);
-
-    }
+.button:hover {
+  background: #E8D18A;
+  color: #0D0D0D;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(212,175,55,0.25);
+}
 
     .button-outline {
 
@@ -370,9 +363,7 @@
     .why {
 
       background: var(--black);
-
       color: var(--white);
-
       text-align: center;
 
     }
@@ -388,9 +379,7 @@
     .why p {
 
       max-width: 750px;
-
       margin: auto;
-
       color: #dddddd;
 
     }
