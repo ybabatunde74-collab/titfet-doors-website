@@ -440,25 +440,100 @@
   margin-top: 22px;
 }
 
-    footer {
+  footer {
+  background: #080808;
+  color: #DDDDDD;
+  padding: 55px 6% 20px;
+  border-top: 3px solid var(--gold);
+  font-family: Arial, sans-serif;
+}
 
-      background: var(--black);
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+  gap: 35px;
+  max-width: 1250px;
+  margin: auto;
+}
 
-      color: #cccccc;
+.footer-grid > div {
+  padding: 10px;
+}
 
-      text-align: center;
+.footer-grid > div + div {
+  border-left: 1px solid rgba(212,175,55,0.45);
+  padding-left: 25px;
+}
 
-      padding: 28px 15px;
+.footer-brand h2 {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 38px;
+  margin: 0;
+}
 
-      font-size: 13px;
+.footer-grid h3 {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
 
-    }
+.footer-grid p,
+.footer-grid a {
+  color: #DDDDDD;
+  font-size: 13px;
+  line-height: 1.8;
+}
 
-    footer strong {
+.footer-grid a {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
 
-      color: var(--gold);
+.footer-grid a:hover {
+  color: var(--gold);
+}
 
-    }
+.footer-tagline {
+  color: var(--gold) !important;
+  font-style: italic;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--gold);
+  text-align: center;
+  margin-top: 35px;
+  padding-top: 18px;
+}
+
+.footer-bottom p {
+  color: #CCCCCC;
+  font-size: 12px;
+  margin: 6px;
+}
+
+@media (max-width: 650px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .footer-grid > div + div {
+    border-left: none;
+    border-top: 1px solid rgba(212,175,55,0.35);
+    padding: 22px 10px 5px;
+  }
+
+  .footer-brand h2 {
+    font-size: 32px;
+  }
+
+  footer {
+    padding: 40px 7% 18px;
+  }
+}
 
    @media (max-width: 650px) {
 
@@ -823,14 +898,43 @@
   </main>
 
   <footer>
+  <div class="footer-grid">
 
-    <p><strong>TiTFET PIVOT & INTERNAL DOORS</strong></p>
+    <div class="footer-brand">
+      <h2>TiTFET</h2>
+      <h3>PIVOT & INTERNAL DOORS</h3>
+      <p class="footer-tagline">There's time for everything.</p>
+      <p>Premium doors. Elegant designs. Lasting quality.</p>
+    </div>
 
-    <p>There’s time for everything.</p>
+    <div class="footer-about">
+      <h3>ABOUT US</h3>
+      <p>At TiTFET, we deliver elegant pivot and internal doors that enhance your space with style, quality and timeless craftsmanship.</p>
+    </div>
 
-    <p>© 2026 TiTFET. All rights reserved.</p>
+    <div class="footer-links">
+      <h3>QUICK LINKS</h3>
+      <a href="#about">About Us</a>
+      <a href="#pivot">Pivot Doors</a>
+      <a href="#internal">Internal Doors</a>
+      <a href="#contact">Contact Us</a>
+    </div>
 
-  </footer>
+    <div class="footer-contact">
+      <h3>CONTACT US</h3>
+      <p>Phone: 08134327043</p>
+      <p>WhatsApp: +234 706 149 4378</p>
+      <a href="https://www.instagram.com/titfet_doors/" target="_blank" rel="noopener">Instagram: @titfet_doors</a>
+      <a href="https://www.facebook.com/share/1GF2e3niPn/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 TiTFET INVESTMENT LTD. All Rights Reserved.</p>
+    <p>There's time for everything.</p>
+  </div>
+</footer>
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
