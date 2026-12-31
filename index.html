@@ -389,18 +389,27 @@
 }
 
 .trust-item {
-  padding: 22px 16px;
-  border: 1px solid rgba(212,175,55,0.45);
+  padding: 25px 18px;
+  border: 1px solid rgba(212,175,55,0.55);
   border-bottom: 3px solid var(--gold);
-  border-radius: 8px;
-  background: #171717;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #1C1C1C, #101010);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.trust-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(212,175,55,0.16);
 }
 
 .trust-item h3 {
-  color: var(--gold);
+  color: #E8D18A;
   font-family: Georgia, serif;
-  font-size: 18px;
-  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin-bottom: 12px;
 }
 
 .trust-item p {
