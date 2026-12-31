@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ybabatunde74-collab.github.io/titfet-doors-website/sitemap.xml
