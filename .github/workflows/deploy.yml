@@ -1,4 +1,5 @@
 
+
 name: Deploy TiTFET Website
 
 on:
@@ -17,9 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,6 +32,11 @@ jobs:
         with:
           path: .
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+    runs-on: ubuntu-latest
+    steps:
       - name: Publish website
         uses: actions/deploy-pages@v4
-# Trigger a fresh deployment
