@@ -635,8 +635,6 @@
 
       
 
-
-
     <nav>
 
       <a href="#home">Home</a>
@@ -814,7 +812,36 @@
         </div>
       </div>
     </section>
+    
+<section class="testimonials">
+  <div class="section-heading">
+    <div class="eyebrow">What Our Customers Say</div>
+    <h2>Built on Trust, Quality and Satisfaction</h2>
+    <div class="gold-line"></div>
+    <p>Every project is an opportunity to deliver quality craftsmanship and lasting value.</p>
+  </div>
 
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p>"TiTFET made quality and attention to detail a priority throughout our project."</p>
+      <h4>TiTFET Customer</h4>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p>"The door design and finishing gave our space a beautiful, elegant look."</p>
+      <h4>TiTFET Customer</h4>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p>"Professional service and a strong commitment to quality."</p>
+      <h4>TiTFET Customer</h4>
+    </div>
+  </div>
+</section>
+    
     <section class="contact" id="contact">
       <div class="section-heading">
         <div class="eyebrow">Let's Talk About Your Project</div>
@@ -944,11 +971,8 @@
 .live-product-gallery {
 
   display: grid;
-
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-
   gap: 18px;
-
   margin-top: 25px;
 
 }
@@ -1023,8 +1047,67 @@
     font-size: 13px;
   }
 }
-</style>
 
+/* TiTFET Luxury Testimonials */
+.testimonials  {
+  background: #F8F6F0;
+  padding: 75px 7%;
+  text-align: center;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1150px;
+  margin: 35px auto 0;
+}
+
+.testimonial-card {
+  background: #FFFFFF;
+  padding: 28px 22px;
+  border: 1px solid #E5D8B5;
+  border-bottom: 3px solid #D4AF37;
+  border-radius: 10px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+}
+
+.testimonial-stars {
+  color: #C9A43B;
+  font-size: 19px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.testimonial-card p {
+  color: #555555;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.testimonial-card h4 {
+  color: #171717;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  margin-top: 18px;
+}
+
+@media (max-width: 650px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .testimonials {
+    padding: 55px 6%;
+  }
+
+  .testimonial-card {
+    padding: 23px 18px;
+  }
+}
+ </style> 
+  
 <script>
 
 const TITFET_URL = "https://fpgyndsrkwgbavfuyzxg.supabase.co";
